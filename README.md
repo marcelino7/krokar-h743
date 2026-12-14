@@ -29,6 +29,10 @@ STM32H743 flight controller for a 6S multirotor, running ArduPilot. It has two I
 - [Bring-up](#bring-up)
 
 ## System overview
+<img width="1152" height="1154" alt="image" src="https://github.com/user-attachments/assets/98881484-063e-4de7-9bd0-9fdb8bed627e" />
+
+<img width="1308" height="1208" alt="image" src="https://github.com/user-attachments/assets/ceb331f0-ee83-4f07-a234-d5f4c5f372bc" />
+
 
 ```mermaid
 flowchart LR
