@@ -1,0 +1,42 @@
+* 01 - Battery hot-plug on the FC input (fuse -> P-FET -> TVS -> input caps)
+* Question: how high does VBAT_6S_PROT ring when a charged 6S pack is plugged in,
+* and does the Q1 gate stay inside its +/-20 V rating?
+* Stepped: battery lead inductance, and with / without the 100 uF electrolytic C5.
+.param Llead=300n Cel=100u
+.step param Llead list 100n 300n 1u
+.step param Cel list 100u 1n
+
+V1 bat 0 PWL(0 0 200n 25.2)
+L1 bat n1 {Llead} Rser=5m
+Rbat n1 n2 20m
+RF1 n2 d 22.7m
+
+* Q1 DMP6023LE - Diodes Inc. vendor model (pins D G S)
+.include models/diodes_dmp6023le/DMP6023LE.spice.txt
+XQ1 d g prot DMP6023LE
+R6 g 0 47k
+D2 g prot DZ10
+.model DZ10 D(Is=1n Rs=10 BV=10 IBV=5m Cjo=60p)
+
+* (no vendor SPICE model exists for SMBJ26A or BZX84-C10; both fitted to datasheet)
+* D1 SMBJ26A: Vbr ~30.4 V, clamps 42.1 V at 14.3 A -> ~0.8 Ohm dynamic
+D1 0 prot TVS26
+.model TVS26 D(Is=1u N=1.5 Rs=0.8 BV=30.4 IBV=1m Cjo=1n)
+
+* Input capacitors (ceramics derated for 25 V DC bias)
+C5 prot 0 {Cel} Rser=0.35 Lser=5n
+C67 prot 0 6u Rser=4m Lser=0.5n
+C8_30 prot 0 0.2u Rser=20m Lser=0.5n
+Rload prot 0 10k
+
+.options plotwinsize=0
+.tran 0 3m 0 20n
+.meas TRAN Vpeak MAX V(prot)
+.meas TRAN Ipeak MAX I(L1)
+.meas TRAN Itvs_pk MAX -I(D1)
+.meas TRAN Vgs_min MIN V(g,prot)
+.meas TRAN Vgs_max MAX V(g,prot)
+.meas TRAN Vds_max MAX V(d,prot)
+.meas TRAN I2t_fuse INTEG I(L1)*I(L1)
+.meas TRAN Vsettle FIND V(prot) AT 2.9m
+.end

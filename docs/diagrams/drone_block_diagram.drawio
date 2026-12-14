@@ -1,0 +1,105 @@
+<mxfile host="Electron">
+  <diagram id="drone-blocks" name="Drone block diagram">
+    <mxGraphModel dx="768" dy="498" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="batt" parent="1" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#444441;fontSize=13;" value="&lt;b&gt;Battery pack 6s (22.2V)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="44" width="160" x="260" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="pwr" parent="1" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;dashed=1;dashPattern=5 4;fillColor=none;strokeColor=#888780;container=1;collapsible=0;verticalAlign=top;align=left;spacingLeft=16;spacingTop=4;fontStyle=1;fontSize=13;fontColor=#2C2C2A;" value="Power board" vertex="1">
+          <mxGeometry height="148" width="600" x="40" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="prot" parent="pwr" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FAECE7;strokeColor=#993C1D;fontColor=#712B13;fontSize=13;" value="&lt;b&gt;Protection&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Fuse, reverse&lt;/font&gt;" vertex="1">
+          <mxGeometry height="74" width="125" x="20" y="50.214285714285715" as="geometry" />
+        </mxCell>
+        <mxCell id="vi" parent="pwr" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FAECE7;strokeColor=#993C1D;fontColor=#712B13;fontSize=13;" value="&lt;b&gt;V/I sensing&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Telemetry&lt;/font&gt;" vertex="1">
+          <mxGeometry height="74" width="125" x="165" y="50.214285714285715" as="geometry" />
+        </mxCell>
+        <mxCell id="r5" parent="pwr" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FAECE7;strokeColor=#993C1D;fontColor=#712B13;fontSize=13;" value="&lt;b&gt;5 V rail&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11px;&quot;&gt;3A&lt;/span&gt;" vertex="1">
+          <mxGeometry height="74" width="125" x="310" y="50.214285714285715" as="geometry" />
+        </mxCell>
+        <mxCell id="r33" parent="pwr" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FAECE7;strokeColor=#993C1D;fontColor=#712B13;fontSize=13;" value="&lt;b&gt;3.3 V rail&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11px;&quot;&gt;approx 1A + 100mA&lt;/span&gt;" vertex="1">
+          <mxGeometry height="74" width="125" x="455" y="50.214285714285715" as="geometry" />
+        </mxCell>
+        <mxCell id="fc" parent="1" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;dashed=1;dashPattern=5 4;fillColor=none;strokeColor=#888780;container=1;collapsible=0;verticalAlign=top;align=left;spacingLeft=16;spacingTop=4;fontStyle=1;fontSize=13;fontColor=#2C2C2A;" value="FC core board" vertex="1">
+          <mxGeometry height="196" width="600" x="40" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="imu" parent="fc" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;fontSize=13;" value="&lt;b&gt;2 IMUs&amp;nbsp;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Redundant gyro/accel&lt;/font&gt;" vertex="1">
+          <mxGeometry height="54.879999999999995" width="170" x="20" y="37.24" as="geometry" />
+        </mxCell>
+        <mxCell id="baro" parent="fc" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;fontSize=13;" value="&lt;b&gt;Barometer&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Altitude&lt;/font&gt;" vertex="1">
+          <mxGeometry height="54.879999999999995" width="170" x="215" y="37.24" as="geometry" />
+        </mxCell>
+        <mxCell id="mag" parent="fc" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;fontSize=13;" value="&lt;b&gt;USB, microSD, Debug&lt;/b&gt;" vertex="1">
+          <mxGeometry height="54.879999999999995" width="170" x="410" y="37.24" as="geometry" />
+        </mxCell>
+        <mxCell id="mcu" parent="fc" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;fontSize=13;" value="&lt;b&gt;MCU&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;STM32 candidate, part TBD&lt;/font&gt;" vertex="1">
+          <mxGeometry height="54.879999999999995" width="560" x="20" y="123.48" as="geometry" />
+        </mxCell>
+        <mxCell id="esc" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#444441;fontSize=13;" value="&lt;b&gt;4-in-1 ESC&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;DShot or PWM&lt;/font&gt;" vertex="1">
+          <mxGeometry height="56" width="135" x="40" y="478" as="geometry" />
+        </mxCell>
+        <mxCell id="rc" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#444441;fontSize=13;" value="&lt;b&gt;RC receiver&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Commercial, UART&lt;/font&gt;" vertex="1">
+          <mxGeometry height="56" width="135" x="195" y="478" as="geometry" />
+        </mxCell>
+        <mxCell id="gnss" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#444441;fontSize=13;" value="&lt;b&gt;GNSS module&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;UART or I2C&lt;/font&gt;" vertex="1">
+          <mxGeometry height="56" width="135" x="350" y="478" as="geometry" />
+        </mxCell>
+        <mxCell id="can" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;dashed=1;dashPattern=5 4;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#444441;fontSize=13;" value="&lt;b&gt;CAN expansion, VTX&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Future modules&lt;/font&gt;" vertex="1">
+          <mxGeometry height="56" width="135" x="505" y="478" as="geometry" />
+        </mxCell>
+        <mxCell id="motors" parent="1" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#444441;fontSize=13;" value="&lt;b&gt;Motors (4x)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="44" width="135" x="40" y="568" as="geometry" />
+        </mxCell>
+        <mxCell id="e_batt_pwr" edge="1" parent="1" source="batt" style="edgeStyle=none;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#D85A30;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="pwr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_batt_esc" edge="1" parent="1" source="batt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#D85A30;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="esc">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="24" y="46" />
+              <mxPoint x="24" y="506" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_imu_mcu" edge="1" parent="1" source="imu" style="edgeStyle=none;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.1518;entryY=0;entryDx=0;entryDy=0;" target="mcu">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_baro_mcu" edge="1" parent="1" source="baro" style="edgeStyle=none;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="mcu">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mag_mcu" edge="1" parent="1" source="mag" style="edgeStyle=none;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.8482;entryY=0;entryDx=0;entryDy=0;" target="mcu">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mcu_esc" edge="1" parent="1" source="mcu" style="edgeStyle=none;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;exitX=0.0848;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="esc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_rc_mcu" edge="1" parent="1" source="rc" style="edgeStyle=none;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.3616;entryY=1;entryDx=0;entryDy=0;" target="mcu">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_gnss_mcu" edge="1" parent="1" source="gnss" style="edgeStyle=none;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.6384;entryY=1;entryDx=0;entryDy=0;" target="mcu">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_can_mcu" edge="1" parent="1" source="can" style="edgeStyle=none;html=1;startArrow=classic;startFill=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.9152;entryY=1;entryDx=0;entryDy=0;" target="mcu">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_esc_motors" edge="1" parent="1" source="esc" style="edgeStyle=none;html=1;endArrow=classic;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="motors">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lg_pwr" parent="1" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#FAECE7;strokeColor=#993C1D;fontColor=#712B13;fontSize=11;" value="Power" vertex="1">
+          <mxGeometry height="28" width="85" x="260" y="576" as="geometry" />
+        </mxCell>
+        <mxCell id="lg_ctl" parent="1" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;fontSize=11;" value="Control" vertex="1">
+          <mxGeometry height="28" width="85" x="355" y="576" as="geometry" />
+        </mxCell>
+        <mxCell id="lg_off" parent="1" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#444441;fontSize=11;" value="Off-board" vertex="1">
+          <mxGeometry height="28" width="85" x="450" y="576" as="geometry" />
+        </mxCell>
+        <mxCell id="lg_fut" parent="1" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;dashed=1;dashPattern=5 4;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#444441;fontSize=11;" value="Future" vertex="1">
+          <mxGeometry height="28" width="85" x="545" y="576" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

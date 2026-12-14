@@ -1,0 +1,107 @@
+
+**** 03/05/25 10:56:21 *** PSpice 17.4.0 (25 February 2023) *** ID# 0 ********
+
+ ** Profile: "LM65625_Test_Sim-TRANS"  [ C:\Users\a0411761\TI Drive\LM65625_cobra\sims\SPICE\LM65625_encrypt\lm65625_trans-pspicefile
+
+
+ ****     CIRCUIT DESCRIPTION
+
+
+******************************************************************************
+
+
+
+
+** Creating circuit file "TRANS.cir" 
+** WARNING: THIS AUTOMATICALLY GENERATED FILE MAY BE OVERWRITTEN BY SUBSEQUENT SIMULATIONS
+
+*Libraries: 
+* Profile Libraries :
+* Local Libraries :
+.LIB "C:/Users/a0411761/TI Drive/LM65625_cobra/sims/SPICE/lm65625/lm63635-q1-master@1278f27f638/development-pspice/pspice/lm63635-q"
++ "1_pspice_trans/lm63635_trans-pspicefiles/lm65625_trans/lm65625_trans.lib" 
+* From [PSPICE NETLIST] section of C:\SPB_Data\cdssetup\OrCAD_PSpice\17.4.0\PSpice.ini file:
+.lib "nom.lib" 
+
+*Analysis directives: 
+.TRAN  0 0.4m 0.1m 10n 
+.OPTIONS ADVCONV
+.OPTIONS ABSTOL= 1n
+.OPTIONS CHGTOL= 1p
+.OPTIONS GMIN= 10.0E-12
+.OPTIONS ITL1= 1000
+.OPTIONS ITL2= 400
+.OPTIONS ITL4= 50
+.OPTIONS RELTOL= .0001
+.OPTIONS VNTOL= 1u
+.PROBE64 I(V_ILOAD)
+.PROBE64 N([VOUT])
+.PROBE64 I(L_L1)
+.PROBE64 N([N115667])
+.INC "..\LM65625_Test_Sim.net" 
+
+
+
+**** INCLUDING LM65625_Test_Sim.net ****
+* source LM65625_TRANS
+C_C55         N115533 0  2.2u  
+C_C56         N115533 0  2.2u  
+C_C57         N115533 0  0.1u  
+C_C53         N163114 N115667  0.22u IC={SS*5} 
+V_VIN         N115533 0  
++PULSE {VIN} {VIN} 0 0.5m 10n 1 2
+C_C52         VOUT N115831  {Cout} IC={SS*5} 
+R_R4         N115831 0  {CESR} TC=0,0 
+L_L1         N116157 VOUT  {Lout}  
+R_R2         N115667 N116157  {LDCR} TC=0,0 
+C_C51         VCC 0  1u  
+X_S1    N118054 0 N115855 0 LM65625_Test_Sim_S1 
+V_TRANS_PULSE         N118054 0  
++PULSE 0 1 150u 1u 1u 150u 1
+V_ILOAD         VOUT N115855 0Vdc
+R_R12         N168064 N115533  100k TC=0,0 
+X_U1         N115533 N115533 VOUT N115667 N115667 VCC VCC N168064 VCC 0 VCC
++  N163114 0 0 0 0 0 LM65625_TRANS PARAMS:  MODE=0 FASTSS=1 SS=1 FASTSSS=1
+.PARAM  vin=12 iout=2.5 c2_cap_error={sign*17} rslope_error={sign*21.8}
++  eagain_error={sign*23} ldcr=9e-3 cesr=2e-3 vcc=5.1 poly_error={sign*12.5}
++  cff_pmos_error={sign*7.6} fastss=1 freq=400e3 ss=1 gea_error={sign*15}
++  cap_poly_error={sign*-9.6} gmodegain_error={sign*7.7} vout=5 imod={2.35*2.5}
++  cout=50e-6 ifreq={(5e-12)/((1/freq)+5n)} fastsss=1 cap_camp_error={sign*14}
++  islp={0.172*imod} mode=0 rload={vout/iout} rslope=
++ {(4.4e3)/(islp*93e-3)*(1+rslope_error/100)} lout=10e-6 gm_gain=
++ {imod*(93e-3)/(4.4e3)*(1+gmodegain_error/100)} sign=0
+
+.subckt LM65625_Test_Sim_S1 1 2 3 4  
+S_S1         3 4 1 2 _S1
+RS_S1         1 2 1G
+.MODEL         _S1 VSWITCH Roff={VOUT/0.3} Ron={VOUT/2.5} Voff=0.2 Von=0.8
+.ends LM65625_Test_Sim_S1
+
+**** RESUMING TRANS.cir ****
+.END
+
+WARNING(ORPSIM-15223): Library file "C:\Users\a0411761\TI Drive\LM65625_cobra\sims\SPICE\lm65625\lm63635-q1-master@1278f27f638\development-pspice\pspice\lm63635-q1_pspice_trans\lm63635_trans-pspicefiles\lm65625_trans\lm65625_trans.lib" has changed since index file lm65625_trans.ind was created.
+
+WARNING(ORPSIM-15227): The timestamp changed from Wed Mar  5 10:53:40 2025 to Wed Mar  5 10:55:41 2025.
+
+INFO(ORPSIM-15422): Making new index file lm65625_trans.ind for library file lm65625_trans.lib.
+
+Index has 164 entries from 1 file(s).
+
+**** FROM LIBRARY "C:/Users/a0411761/TI Drive/LM65625_cobra/sims/SPICE/lm65625/lm63635-q1-master@1278f27f638/development-pspice/psp
+.subckt LM65625_TRANS VIN_0 VIN_1 FB SW_0 SW_1 VCC VOUT_SEL EN SYNC_MODE RESET_N RT CBOOT NC AGND PGND_0 PGND_1 PAD params: MODE FASTSS SS FASTSSS
+---------------------------------------------------------------------------------------------------------------------------------$
+ERROR(ORPSIM-16152): Invalid number: Error while converting token 'FASTSS' to double value. Token can be a constant or expression
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------$
+ERROR(ORPSIM-16368): Encountered an invalid double constant or expression in the input file
+
+WARNING(ORPSIM-15256): <X_U1.FASTSSS> not a subcircuit param
+
+WARNING(ORPSIM-15256): <X_U1.SS> not a subcircuit param
+
+WARNING(ORPSIM-15256): <X_U1.FASTSS> not a subcircuit param
+
+WARNING(ORPSIM-15256): <X_U1.MODE> not a subcircuit param
+

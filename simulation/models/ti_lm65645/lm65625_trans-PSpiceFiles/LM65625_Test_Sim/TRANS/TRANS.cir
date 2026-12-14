@@ -1,0 +1,31 @@
+** Profile: "LM65625_Test_Sim-TRANS"  [ C:\Users\a0411761\TI Drive\LM65625_cobra\sims\SPICE\LM65625_encrypt\lm65625_trans-pspicefiles\lm65625_test_sim\trans.sim ] 
+
+** Creating circuit file "TRANS.cir" 
+** WARNING: THIS AUTOMATICALLY GENERATED FILE MAY BE OVERWRITTEN BY SUBSEQUENT SIMULATIONS
+
+*Libraries: 
+* Profile Libraries :
+* Local Libraries :
+.LIB "../../../lm65625_trans-pspicefiles/lm65625_trans_encrypt.lib" 
+* From [PSPICE NETLIST] section of C:\SPB_Data\cdssetup\OrCAD_PSpice\17.4.0\PSpice.ini file:
+.lib "nom.lib" 
+
+*Analysis directives: 
+.TRAN  0 0.4m 0.1m 10n 
+.OPTIONS ADVCONV
+.OPTIONS ABSTOL= 1n
+.OPTIONS CHGTOL= 1p
+.OPTIONS GMIN= 10.0E-12
+.OPTIONS ITL1= 1000
+.OPTIONS ITL2= 400
+.OPTIONS ITL4= 50
+.OPTIONS RELTOL= .0001
+.OPTIONS VNTOL= 1u
+.PROBE64 I(V_ILOAD)
+.PROBE64 N([VOUT])
+.PROBE64 I(L_L1)
+.PROBE64 N([N115667])
+.INC "..\LM65625_Test_Sim.net" 
+
+
+.END

@@ -1,0 +1,87 @@
+LTspice 24.1.10 for Windows
+Circuit: C:\FAKS\Claude Projekti\BachelorProject\Simulations\03b_vbat_sense_sampling.cir
+Start Time: Wed Nov 11 18:32:52 2026
+Options: plotwinsize=0
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+Per .tran options, skipping operating point for transient analysis.
+.step cf=7e-12 ts=4.2e-08 fs=1000
+.step cf=1e-07 ts=4.2e-08 fs=1000
+.step cf=7e-12 ts=2.36e-07 fs=1000
+.step cf=1e-07 ts=2.36e-07 fs=1000
+.step cf=7e-12 ts=1.79e-06 fs=1000
+.step cf=1e-07 ts=1.79e-06 fs=1000
+.step cf=7e-12 ts=4.2e-08 fs=100000
+.step cf=1e-07 ts=4.2e-08 fs=100000
+.step cf=7e-12 ts=2.36e-07 fs=100000
+.step cf=1e-07 ts=2.36e-07 fs=100000
+.step cf=7e-12 ts=1.79e-06 fs=100000
+.step cf=1e-07 ts=1.79e-06 fs=100000
+Total elapsed time: 38.518 seconds.
+
+Files loaded:
+C:\FAKS\Claude Projekti\BachelorProject\Simulations\03b_vbat_sense_sampling.cir
+
+
+Measurement: vheld
+  step	V(sh)	at
+     1	1.71845388412	0.005500062
+     2	2.29076433182	0.005500062
+     3	2.20639371872	0.005500256
+     4	2.29077196121	0.005500256
+     5	2.2909090519	0.00550181
+     6	2.29077219963	0.00550181
+     7	1.71745312214	0.005995062
+     8	2.28257012367	0.005995062
+     9	2.20624732971	0.005995256
+    10	2.28257632256	0.005995256
+    11	2.2909090519	0.00599681
+    12	2.28259038925	0.00599681
+
+Measurement: err_mv
+  step	(Vheld-2.290909)*1000
+     1	-572.455115875
+     2	-0.144668182373
+     3	-84.5152812805
+     4	-0.137038787842
+     5	5.18951415174e-05
+     6	-0.136800369263
+     7	-573.455877861
+     8	-8.33887632751
+     9	-84.6616702881
+    10	-8.33267744446
+    11	5.18951415174e-05
+    12	-8.31861074829
+
+Measurement: err_pct
+  step	(Vheld-2.290909)/2.290909*100
+     1	-24.988121129
+     2	-0.0063148812272
+     3	-3.68915924991
+     4	-0.00598185208762
+     5	2.26526420375e-06
+     6	-0.005971444927
+     7	-25.0318051857
+     8	-0.363998584296
+     9	-3.69554924653
+    10	-0.36372799812
+    11	2.26526420375e-06
+    12	-0.363113975644
+
+Measurement: err_batt_mv
+  step	(Vheld-2.290909)*11*1000
+     1	-6297.00627463
+     2	-1.5913500061
+     3	-929.668094086
+     4	-1.50742666626
+     5	0.000570846556691
+     6	-1.50480406189
+     7	-6308.01465647
+     8	-91.7276396027
+     9	-931.278373169
+    10	-91.659451889
+    11	0.000570846556691
+    12	-91.5047182312

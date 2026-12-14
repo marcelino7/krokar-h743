@@ -1,0 +1,98 @@
+LTspice 24.1.10 for Windows
+Circuit: C:\FAKS\Claude Projekti\BachelorProject\Simulations\01_hotplug_input.cir
+Start Time: Wed Nov 11 18:44:37 2026
+Options: plotwinsize=0
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+C5: Increased Cpar to 1e-10
+C67: Increased Cpar to 6e-12
+C8_30: Increased Cpar to 2e-13
+Instance "xq1:M1": Width narrower than recommended for a level 3 MOSFET.
+.OP point found by inspection.
+.step llead=1e-07 cel=0.0001
+.step llead=3e-07 cel=0.0001
+.step llead=1e-06 cel=0.0001
+.step llead=1e-07 cel=1e-09
+.step llead=3e-07 cel=1e-09
+.step llead=1e-06 cel=1e-09
+Total elapsed time: 18.530 seconds.
+
+Files loaded:
+C:\FAKS\Claude Projekti\BachelorProject\Simulations\01_hotplug_input.cir
+C:\FAKS\Claude Projekti\BachelorProject\Simulations\models\diodes_dmp6023le\DMP6023LE.spice.txt
+
+
+Measurement: vpeak
+  step	MAX(V(prot))	FROM	TO
+     1	27.4659461975	0	0.003
+     2	26.9811077118	0	0.003
+     3	25.1998081207	0	0.003
+     4	35.8998184204	0	0.003
+     5	39.1618766785	0	0.003
+     6	40.5510368347	0	0.003
+
+Measurement: ipeak
+  step	MAX(I(L1))	FROM	TO
+     1	150.387680054	0	0.003
+     2	104.038864136	0	0.003
+     3	70.6608963013	0	0.003
+     4	141.335357666	0	0.003
+     5	92.14112854	0	0.003
+     6	54.7233963013	0	0.003
+
+Measurement: itvs_pk
+  step	MAX(-I(D1))	FROM	TO
+     1	0.00623817229643	0	0.003
+     2	0.00361526245251	0	0.003
+     3	0.00185828155372	0	0.003
+     4	6.5904712677	0	0.003
+     5	10.6525201797	0	0.003
+     6	12.3840990067	0	0.003
+
+Measurement: vgs_min
+  step	MIN(V(g,prot))	FROM	TO
+     1	-9.93253803253	0	0.003
+     2	-9.93253803253	0	0.003
+     3	-9.93253803253	0	0.003
+     4	-9.93253707886	0	0.003
+     5	-9.93253803253	0	0.003
+     6	-9.93260478973	0	0.003
+
+Measurement: vgs_max
+  step	MAX(V(g,prot))	FROM	TO
+     1	0.37989449501	0	0.003
+     2	0.343127250671	0	0.003
+     3	0.307717561722	0	0.003
+     4	0.37943148613	0	0.003
+     5	0.342396259308	0	0.003
+     6	0.306562423706	0	0.003
+
+Measurement: vds_max
+  step	MAX(V(d,prot))	FROM	TO
+     1	1.41199874878	0	0.003
+     2	1.23158073425	0	0.003
+     3	1.09739494324	0	0.003
+     4	1.37710762024	0	0.003
+     5	1.18432426453	0	0.003
+     6	1.03083992004	0	0.003
+
+Measurement: i2t_fuse
+  step	INTEG(I(L1)*I(L1))	FROM	TO
+     1	0.102195911737	0	0.003
+     2	0.0958765231292	0	0.003
+     3	0.0914684859922	0	0.003
+     4	0.025165208098	0	0.003
+     5	0.018627040368	0	0.003
+     6	0.0125611520143	0	0.003
+
+Measurement: vsettle
+  step	V(prot)	at
+     1	25.1998081207	0.0029
+     2	25.1998081207	0.0029
+     3	25.1998081207	0.0029
+     4	25.1998081207	0.0029
+     5	25.1998081207	0.0029
+     6	25.1998081207	0.0029

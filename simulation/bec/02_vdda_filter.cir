@@ -1,0 +1,39 @@
+* 02 - VDDA / VREF+ filter: FB1 ferrite + C21/C22/C24/C25 + damper R7/C28
+* Question: does the bead + ceramics resonate, and does the 100 nF + 2.2 Ohm damper help?
+* k=1 as drawn (100 nF + 2.2 Ohm)   k=2 no damper
+* k=3 10 uF (6.8 uF effective) + 1 Ohm damper
+* k=4 bead replaced by 4.7 Ohm resistor, no damper
+.step param k list 1 2 3 4
+.param Cd=table(k, 1,100n, 2,1p, 3,6.8u, 4,1p)
+.param Rd=table(k, 1,2.2,  2,1Meg, 3,1,  4,1Meg)
+.param Rs=table(k, 1,1m,  2,1m,  3,1m, 4,4.7)
+.param Rbyp=table(k, 1,1G, 2,1G, 3,1G, 4,1u)
+
+V1 in 0 AC 1
+* FB1 MPZ2012S221AT000 - TDK precise vendor model (includes its own DCR)
+.include models/tdk_mpz2012/mpz2012s221at000_p.mod
+Rdc in a {Rs}
+XFB1 a vdda MPZ2012S221AT000_p
+* k=4 shorts the bead out so only the series resistor remains
+Rbyp a vdda {Rbyp}
+
+* 2 x 1 uF 0603 (0.85 uF at 3.3 V bias) and 2 x 100 nF
+C21 vdda 0 0.85u Rser=10m Lser=0.5n
+C24 vdda 0 0.85u Rser=10m Lser=0.5n
+C22 vdda 0 100n Rser=30m Lser=0.5n
+C25 vdda 0 100n Rser=30m Lser=0.5n
+* damper branch
+C28 vdda x {Cd}
+R7 x 0 {Rd}
+* VDDA + VREF+ load, roughly 1 mA
+Rload vdda 0 3.3k
+
+.ac dec 400 100 100Meg
+.meas AC peak MAX mag(V(vdda))
+.meas AC fpeak WHEN mag(V(vdda))=peak*0.999 RISE=1
+.meas AC g10k FIND V(vdda) AT 10k
+.meas AC g100k FIND V(vdda) AT 100k
+.meas AC g400k FIND V(vdda) AT 400k
+.meas AC g1M FIND V(vdda) AT 1Meg
+.meas AC g10M FIND V(vdda) AT 10Meg
+.end

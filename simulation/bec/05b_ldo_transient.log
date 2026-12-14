@@ -1,0 +1,32 @@
+LTspice 24.1.10 for Windows
+Circuit: C:\FAKS\Claude Projekti\BachelorProject\Simulations\05b_ldo_transient.cir
+Start Time: Wed Nov 11 18:45:33 2026
+Options: plotwinsize=0
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+C13: Increased Cpar to 8e-13
+C11: Increased Cpar to 4e-12
+Cdec: Increased Cpar to 6.6e-12
+dd: Emission coefficient, N=0.01, too small, this might lead to numerical problems.
+Direct Newton iteration for .op point succeeded.
+Total elapsed time: 3.749 seconds.
+
+Files loaded:
+C:\FAKS\Claude Projekti\BachelorProject\Simulations\05b_ldo_transient.cir
+C:\FAKS\Claude Projekti\BachelorProject\Simulations\models\ti_lp5907\SNVMBF1\lp5907_3p3_trans.lib
+C:\FAKS\Claude Projekti\BachelorProject\Simulations\models\ti_tlv767\TLV76701_TRANS_ltspice.lib
+
+v33_final: V(v33)=3.30745842657 at 0.0059
+v33_startup_max: MAX(V(v33))=3.30763268471 FROM 0 TO 0.0059
+v33_min_step: MIN(V(v33))=3.25669074059 FROM 0.006 TO 0.007
+v33_max_release: MAX(V(v33))=3.35634160042 FROM 0.007 TO 0.009
+droop_mv: (v33_final-v33_min_step)*1000=50.7676859833
+overshoot_mv: (v33_max_release-v33_final)*1000=48.8831738494
+clean_final: V(clean)=3.30726714393 at 0.0059
+clean_startup_max: MAX(V(clean))=3.30789422989 FROM 0 TO 0.0059
+clean_pp: PP(V(clean))=2.07424163818e-05 FROM 0.0055 TO 0.0059
+v33_pp: PP(V(v33))=0.000190734863281 FROM 0.0055 TO 0.0059
+v5_pp: PP(V(v5))=0.00599956512451 FROM 0.0055 TO 0.0059

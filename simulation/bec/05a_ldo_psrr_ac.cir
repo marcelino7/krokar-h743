@@ -1,0 +1,36 @@
+* 05a - How much of the +5V buck ripple gets through the two LDOs (TI models)
+* U3 LP5907-3.3  -> +3V3_CLEAN (IMUs, baro), 1 uF in / 1 uF out, ~10 mA load
+* B1 TLV767      -> +3V3 (MCU), 1 uF in / 4.7 uF out, 0.4 A load
+* The TLV76733 (fixed 3.3 V) has no unencrypted model; TI's adjustable TLV76701
+* model is used with a 31.25k/10k divider (Vfb = 0.8 V), which is the same silicon.
+* TI states these models only reproduce PSRR up to the first pole and zero.
+.include models/ti_lp5907/SNVMBF1/lp5907_3p3_trans.lib
+.include models/ti_tlv767/TLV76701_TRANS_ltspice.lib
+
+V5 v5 0 DC 5 AC 1
+
+* LP5907: EN VIN VOUT N_C GND
+XU3 v5 v5 clean nc3 0 LP5907_3P3_TRANS
+C12 v5 0 0.8u Rser=10m
+C13 clean 0 0.8u Rser=10m Lser=0.5n
+Rl3 clean 0 330
+
+* TLV76701: EN FB GND VIN VOUT
+XB1 v5 fb 0 v5 v33 TLV76701_TRANS
+Rt v33 fb 31.25k
+Rb fb 0 10k
+C11 v33 0 4u Rser=5m Lser=0.6n
+Rl1 v33 0 8.25
+
+.ac dec 100 10 10Meg
+.meas AC clean_1k FIND V(clean) AT 1k
+.meas AC clean_100k FIND V(clean) AT 100k
+.meas AC clean_400k FIND V(clean) AT 400k
+.meas AC clean_1M FIND V(clean) AT 1Meg
+.meas AC v33_1k FIND V(v33) AT 1k
+.meas AC v33_100k FIND V(v33) AT 100k
+.meas AC v33_400k FIND V(v33) AT 400k
+.meas AC v33_1M FIND V(v33) AT 1Meg
+.meas AC v33_peak MAX mag(V(v33))
+.meas AC clean_peak MAX mag(V(clean))
+.end

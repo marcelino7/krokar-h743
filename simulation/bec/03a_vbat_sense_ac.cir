@@ -1,0 +1,16 @@
+* 03a - VBAT_SENSE divider (100k / 10k) frequency response
+* Question: how much motor / ESC ripple on the battery reaches the ADC pin,
+* with no capacitor (only ~7 pF pin + trace) and with 100 nF or 1 uF added?
+.step param Cf list 7p 100n 1u
+V1 vbat 0 AC 1
+Rtop vbat adc 100k
+Rbot adc 0 10k
+Cf adc 0 {Cf}
+.ac dec 200 1 10Meg
+.meas AC dc_gain FIND mag(V(adc)) AT 1
+.meas AC f3db WHEN mag(V(adc))=dc_gain/sqrt(2) FALL=1
+.meas AC g1k FIND V(adc) AT 1k
+.meas AC g24k FIND V(adc) AT 24k
+.meas AC g48k FIND V(adc) AT 48k
+.meas AC g400k FIND V(adc) AT 400k
+.end

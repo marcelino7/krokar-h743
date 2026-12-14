@@ -1,0 +1,33 @@
+* source LM65625_TRANS
+C_C55         N115533 0  2.2u  
+C_C56         N115533 0  2.2u  
+C_C57         N115533 0  0.1u  
+C_C53         N163114 N115667  0.22u IC={SS*5} 
+V_VIN         N115533 0  
++PULSE {VIN} {VIN} 0 0.5m 10n 1 2
+C_C52         VOUT N115831  {Cout} IC={SS*5} 
+R_R4         N115831 0  {CESR} TC=0,0 
+L_L1         N116157 VOUT  {Lout}  
+R_R2         N115667 N116157  {LDCR} TC=0,0 
+C_C51         VCC 0  1u  
+X_S1    N118054 0 N115855 0 LM65625_Test_Sim_S1 
+V_TRANS_PULSE         N118054 0  
++PULSE 0 1 150u 1u 1u 150u 1
+V_ILOAD         VOUT N115855 0Vdc
+R_R12         N168064 N115533  100k TC=0,0 
+X_U1         N115533 N115533 VOUT N115667 N115667 VCC VCC N168064 VCC 0 VCC
++  N163114 0 0 0 0 0 LM65625_TRANS PARAMS:  MODE=0 FASTSS=1 SS=1 FASTSSS=1
+.PARAM  c2_cap_error={sign*17} rslope_error={sign*21.8} eagain_error={sign*23}
++  vin=12 iout=2.5 ldcr=9e-3 cesr=2e-3 poly_error={sign*12.5} vcc=5.1
++  cff_pmos_error={sign*7.6} fastss=1 ss=1 gea_error={sign*15} cap_poly_error=
++ {sign*-9.6} freq=400e3 gmodegain_error={sign*7.7} vout=5 imod={2.35*2.5}
++  cout=50e-6 fastsss=1 cap_camp_error={sign*14} ifreq={(5e-12)/((1/freq)+5n)}
++  mode=1 islp={0.172*imod} rload={vout/iout} rslope=
++ {(4.4e3)/(islp*93e-3)*(1+rslope_error/100)} lout=10e-6 sign=0 gm_gain=
++ {imod*(93e-3)/(4.4e3)*(1+gmodegain_error/100)}
+
+.subckt LM65625_Test_Sim_S1 1 2 3 4  
+S_S1         3 4 1 2 _S1
+RS_S1         1 2 1G
+.MODEL         _S1 VSWITCH Roff={VOUT/0.3} Ron={VOUT/2.5} Voff=0.2 Von=0.8
+.ends LM65625_Test_Sim_S1

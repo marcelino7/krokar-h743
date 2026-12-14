@@ -1,0 +1,29 @@
+* 04 - LM65645 output filter: 8.2 uH + 3 x 47 uF, 400 kHz, FPWM
+* The controller is replaced by an ideal 400 kHz switch node (open loop), which is
+* enough to get the steady-state ripple on +5V. It does NOT show loop stability
+* or load-transient response.
+* Stepped: battery voltage (4S low, 6S nominal, 6S full) and effective Cout.
+.param Vin=25.2 Iout=1 fsw=400k Ceach=33u
+.step param Vin list 14 22.2 25.2
+.step param Ceach list 33u 20u
+.param D=(5+Iout*0.03)/Vin
+Vsw sw 0 PULSE(0 {Vin} 0 10n 10n {D/fsw-10n} {1/fsw})
+* SRP1038A-8R2M, DCR ~24 mOhm
+L1 sw out 8.2u Rser=24m Rpar=2k Cpar=0
+* 47 uF 16 V X6S 1210: ~33 uF at 5 V bias (20 uF = pessimistic / cold)
+C2 out 0 {Ceach} Rser=3m Lser=0.6n
+C3 out 0 {Ceach} Rser=3m Lser=0.6n
+C4 out 0 {Ceach} Rser=3m Lser=0.6n
+Rload out 0 {5/Iout}
+.ic V(out)=5 I(L1)={Iout}
+.save V(out) I(L1)
+.options plotwinsize=0
+.tran 0 10m 9.98m 5n
+.meas TRAN Vavg AVG V(out)
+.meas TRAN Vmax MAX V(out)
+.meas TRAN Vmin MIN V(out)
+.meas TRAN ripple_mVpp PARAM (Vmax-Vmin)*1000
+.meas TRAN ILmax MAX I(L1)
+.meas TRAN ILmin MIN I(L1)
+.meas TRAN dIL_App PARAM ILmax-ILmin
+.end

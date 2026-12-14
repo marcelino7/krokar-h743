@@ -1,0 +1,36 @@
+* 03b - VBAT_SENSE: ADC sampling error caused by the 9.1 kOhm source impedance
+* The STM32 ADC is modelled as a 4 pF sampling capacitor behind a 1 kOhm switch,
+* discharged before every sample (worst case).
+* Stepped: external capacitor Cf, sampling time ts, sample rate fs.
+* Ideal reading: 25.2 V * 10/110 = 2.2909 V
+.param Cf=100n ts=42n fs=10k
+.step param Cf list 7p 100n
+.step param ts list 42n 236n 1.79u
+.step param fs list 1k 100k
+
+V1 vbat 0 25.2
+Rtop vbat adc 100k
+Rbot adc 0 10k
+Cf adc 0 {Cf} IC=2.2909
+
+* sample switch and sampling capacitor
+S1 adc sh smp 0 SWS
+Csh sh 0 4p IC=0
+* discharge switch (worst-case previous channel at 0 V)
+S2 sh 0 rst 0 SWR
+.model SWS SW(Ron=1k Roff=1T Vt=0.5)
+.model SWR SW(Ron=100 Roff=1T Vt=0.5)
+Vsmp smp 0 PULSE(0 1 {0.5/fs} 1n 1n {ts} {1/fs})
+Vrst rst 0 PULSE(0 1 {0.1/fs} 1n 1n {0.2/fs} {1/fs})
+
+* run 40 sample periods at 100 kS/s would be too short for the 0.9 ms time constant,
+* so always simulate 6 ms
+.save V(sh) V(adc)
+.options plotwinsize=0
+.tran 0 6m 0 10n uic
+* value held on the sampling cap 20 ns after the last sample closes
+.meas TRAN Vheld FIND V(sh) AT {6m - 0.5/fs + ts + 20n}
+.meas TRAN err_mV PARAM (Vheld-2.290909)*1000
+.meas TRAN err_pct PARAM (Vheld-2.290909)/2.290909*100
+.meas TRAN err_batt_mV PARAM (Vheld-2.290909)*11*1000
+.end

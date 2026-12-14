@@ -1,0 +1,72 @@
+LTspice 24.1.10 for Windows
+Circuit: C:\FAKS\Claude Projekti\BachelorProject\Simulations\02_vdda_filter.cir
+Start Time: Wed Nov 11 18:44:34 2026
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+C21: Increased Cpar to 8.5e-13
+C24: Increased Cpar to 8.5e-13
+C22: Increased Cpar to 1e-13
+C25: Increased Cpar to 1e-13
+.OP point found by inspection.
+.step k=1
+.step k=2
+.step k=3
+.step k=4
+Total elapsed time: 0.163 seconds.
+
+Files loaded:
+C:\FAKS\Claude Projekti\BachelorProject\Simulations\02_vdda_filter.cir
+C:\FAKS\Claude Projekti\BachelorProject\Simulations\models\tdk_mpz2012\mpz2012s221at000_p.mod
+
+
+Measurement: peak
+  step	MAX(mag(V(vdda)))	FROM	TO
+     1	(24.3336005966dB,0°)	100	100000000
+     2	(25.5262519039dB,0°)	100	100000000
+     3	(3.65748624002dB,0°)	100	100000000
+     4	(-0.0124985837041dB,0°)	100	100000000
+
+Measurement: fpeak
+  step	mag(V(vdda))=peak*0.999
+     1	107751.396019
+     2	110269.991049
+     3	80835.8567402
+     4	failed
+
+Measurement: g10k
+  step	V(vdda)	at
+     1	(0.0748597877005dB,-0.247421894149°)	10000
+     2	(0.0711252614299dB,-0.234697402859°)	10000
+     3	(0.240554077883dB,-1.58212164205°)	10000
+     4	(-1.19991662261dB,-29.2547306171°)	10000
+
+Measurement: g100k
+  step	V(vdda)	at
+     1	(16.4225163243dB,-21.1352225923°)	100000
+     2	(14.4925308619dB,-14.2548144497°)	100000
+     3	(3.01996678997dB,-84.780388377°)	100000
+     4	(-15.1254559505dB,-79.605549681°)	100000
+
+Measurement: g400k
+  step	V(vdda)	at
+     1	(-22.0194027878dB,-176.293421024°)	400000
+     2	(-21.6424937681dB,-177.558464639°)	400000
+     3	(-22.008311068dB,-165.095404505°)	400000
+     4	(-27.0573772656dB,-86.3099857076°)	400000
+
+Measurement: g1m
+  step	V(vdda)	at
+     1	(-38.4038734391dB,-174.839541443°)	1000000
+     2	(-38.2353650716dB,-176.18770117°)	1000000
+     3	(-38.319169014dB,-171.452142834°)	1000000
+     4	(-35.1109596361dB,-86.0954585757°)	1000000
+
+Measurement: g10m
+  step	V(vdda)	at
+     1	(-78.7748986551dB,-18.2383911739°)	10000000
+     2	(-78.7528368635dB,-18.0657946728°)	10000000
+     3	(-78.805404859dB,-18.4219744473°)	10000000
+     4	(-54.6595048816dB,45.7338393825°)	10000000

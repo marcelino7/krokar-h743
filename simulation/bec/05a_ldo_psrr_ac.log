@@ -1,0 +1,29 @@
+LTspice 24.1.10 for Windows
+Circuit: C:\FAKS\Claude Projekti\BachelorProject\Simulations\05a_ldo_psrr_ac.cir
+Start Time: Wed Nov 11 18:45:32 2026
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+C13: Increased Cpar to 8e-13
+C11: Increased Cpar to 4e-12
+dd: Emission coefficient, N=0.01, too small, this might lead to numerical problems.
+Direct Newton iteration for .op point succeeded.
+Total elapsed time: 0.286 seconds.
+
+Files loaded:
+C:\FAKS\Claude Projekti\BachelorProject\Simulations\05a_ldo_psrr_ac.cir
+C:\FAKS\Claude Projekti\BachelorProject\Simulations\models\ti_lp5907\SNVMBF1\lp5907_3p3_trans.lib
+C:\FAKS\Claude Projekti\BachelorProject\Simulations\models\ti_tlv767\TLV76701_TRANS_ltspice.lib
+
+clean_1k: V(clean)=(-78.988780135dB,44.308051277°) at 1000
+clean_100k: V(clean)=(-44.3736013208dB,19.6932326195°) at 100000
+clean_400k: V(clean)=(-49.2109737173dB,-57.4437025263°) at 400000
+clean_1m: V(clean)=(-56.8714030968dB,-76.7432570242°) at 1000000
+v33_1k: V(v33)=(-69.9615710681dB,2.59187666823°) at 1000
+v33_100k: V(v33)=(-57.6175123612dB,28.1882539151°) at 100000
+v33_400k: V(v33)=(-58.0197897359dB,-40.3297862372°) at 400000
+v33_1m: V(v33)=(-65.4979792779dB,-63.4533509835°) at 1000000
+v33_peak: MAX(mag(V(v33)))=(-55.5857759693dB,0°) FROM 10 TO 10000000
+clean_peak: MAX(mag(V(clean)))=(-43.8211812991dB,0°) FROM 10 TO 10000000

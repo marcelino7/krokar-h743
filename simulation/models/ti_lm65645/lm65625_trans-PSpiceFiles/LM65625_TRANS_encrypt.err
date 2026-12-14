@@ -1,0 +1,9 @@
+STATUS: PSpice Schematics to Capture translator (17.4.0.d001)
+STATUS:  
+STATUS: Translator started at Wednesday, March 05, 2025 11:34:43
+STATUS: c:\cadence\spb_17.4\tools\bin\sch2cap -f "C:\Users\a0411761\TI Drive\LM65625_cobra\sims\SPICE\LM65625_encrypt\lm65625_trans-PSpiceFiles\LM65625_TRANS_encrypt.lib" -o "C:\Users\a0411761\TI Drive\LM65625_cobra\sims\SPICE\LM65625_encrypt\lm65625_trans-PSpiceFiles\LM65625_TRANS_encrypt.olb" -i C:\SPB_Data\cdssetup\OrCAD_PSpice/17.4.0/PSpice.ini
+INFO(ORSCH-1029): Using existing library 'c:\cadence\spb_17.4\tools\Capture\Library\PSpice\modeled.etc'.
+INFO(ORSCH-1031): Created new library 'C:\Users\a0411761\TI Drive\LM65625_cobra\sims\SPICE\LM65625_encrypt\lm65625_trans-PSpiceFiles\LM65625_TRANS_encrypt.olb'.
+  ERROR: [S2C3473] Can't create symbol for 'D_D1'; it is a reserved word. Refer online help for the list of reserved words
+STATUS: Translator stopped at Wednesday, March 05, 2025 11:34:44
+STATUS: 1 Error messages, 0 Warning messages

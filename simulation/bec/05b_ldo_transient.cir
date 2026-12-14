@@ -1,0 +1,37 @@
+* 05b - LDO start-up and MCU load step (TI models)
+* +5V ramps up in 1 ms, then the +3V3 load steps 0.1 A -> 0.5 A -> 0.1 A
+* (MCU waking up + SD card write). +5V carries 6 mVpp of 400 kHz buck ripple.
+.include models/ti_lp5907/SNVMBF1/lp5907_3p3_trans.lib
+.include models/ti_tlv767/TLV76701_TRANS_ltspice.lib
+
+Vramp v5a 0 PWL(0 0 1m 5)
+Vrip v5 v5a SINE(0 3m 400k 3m)
+
+XU3 v5 v5 clean nc3 0 LP5907_3P3_TRANS
+C12 v5 0 0.8u Rser=10m
+C13 clean 0 0.8u Rser=10m Lser=0.5n
+Rl3 clean 0 330
+
+XB1 v5 fb 0 v5 v33 TLV76701_TRANS
+Rt v33 fb 31.25k
+Rb fb 0 10k
+C11 v33 0 4u Rser=5m Lser=0.6n
+* MCU-side decoupling: 6 x 100 nF + 10 uF (6 uF effective)
+Cdec v33 0 6.6u Rser=5m Lser=0.3n
+Rl1 v33 0 33
+Istep v33 0 PULSE(0 0.4 6m 1u 1u 1m 10m)
+
+.options plotwinsize=0
+.tran 0 9m 0 100n
+.meas TRAN v33_final FIND V(v33) AT 5.9m
+.meas TRAN v33_startup_max MAX V(v33) FROM 0 TO 5.9m
+.meas TRAN v33_min_step MIN V(v33) FROM 6m TO 7m
+.meas TRAN v33_max_release MAX V(v33) FROM 7m TO 9m
+.meas TRAN droop_mV PARAM (v33_final-v33_min_step)*1000
+.meas TRAN overshoot_mV PARAM (v33_max_release-v33_final)*1000
+.meas TRAN clean_final FIND V(clean) AT 5.9m
+.meas TRAN clean_startup_max MAX V(clean) FROM 0 TO 5.9m
+.meas TRAN clean_pp PP V(clean) FROM 5.5m TO 5.9m
+.meas TRAN v33_pp PP V(v33) FROM 5.5m TO 5.9m
+.meas TRAN v5_pp PP V(v5) FROM 5.5m TO 5.9m
+.end
