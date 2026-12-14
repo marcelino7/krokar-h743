@@ -325,13 +325,9 @@ Bidirectional DShot is not configured. All 16 DMA streams are already allocated,
 
 ### Before ordering
 
-- [ ] **R15:** leave it unfitted. It is missing from the BOM, but still has a footprint and paste openings. Deleting it from the schematic is safer.
-- [ ] **Drill file:** the output folder of 2026-12-14 has Gerbers but no NC drill file. The board cannot be made without one.
-- [ ] **U2 part number:** `PLM65645SRZTRQ1` has TI's pre-production prefix. Check that an orderable version exists.
+- [ ] **R15:** leave it unfitted. If you want FPWM, for AUTO mode solder on R15 and remove R14
 - [ ] **B2 part number:** the BOM lists `TJA1057BT`. The footprint is for the leadless `TJA1057GTK/3`.
-- [ ] **R12:** change from 750 Ω to 909 Ω.
-- [ ] **PC13:** confirm in the datasheet's pin table that it accepts 3.57 V, or change R9 to 56 kΩ (3.15 V).
-- [ ] **IC1 footprint:** pad 12 is connected to EN/UVLO. Check this against TI's land pattern.
+
 
 ### Known limits of REV5
 
@@ -345,8 +341,7 @@ Bidirectional DShot is not configured. All 16 DMA streams are already allocated,
 | No pull-downs on M1–M4 | ESC inputs are undefined during boot | 10 kΩ each |
 | No series resistors on the SPI clocks or motor outputs | More overshoot | 22–47 Ω at the MCU |
 | No series resistor on `CURR_SENSE` | Filtering depends on the ESC | 1 kΩ before C15 |
-| CAN terminator always fitted | Cannot sit mid-bus | Solder jumper |
-| SWD1 has no reset pin | Reset needs the button | NRST test pad |
+
 
 ## Bring-up
 
